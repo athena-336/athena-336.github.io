@@ -128,7 +128,7 @@
         .hero-title {
             font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 400;
             color: rgba(255,255,255,0.55); margin-bottom: 1.5rem;
-            display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+            display: block; min-height: 1.6em;
         }
         .hero-title-pill {
             background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
@@ -607,6 +607,19 @@
         .cursor { display: inline-block; width: 3px; height: 1em; background: var(--cyan); vertical-align: middle; margin-left: 2px; animation: blink 1s step-end infinite; }
         @keyframes blink { 0%,100%{ opacity:1 } 50%{ opacity:0 } }
 
+        .hero-title { line-height: 1.7; min-height: 3.4em; color: rgba(255,255,255,0.85); }
+        .hero-buttons { margin-top: 2.75rem; gap: 1rem; }
+        .hero-buttons .btn { padding: 1.05rem 2.25rem; font-size: 1.08rem; border-radius: 12px; }
+        .hero-buttons .btn svg { width: 19px; height: 19px; }
+        @media (min-width: 901px) {
+            .hero-content { margin-left: auto; width: 100%; max-width: 580px; }
+        }
+
+        /* hero text centred within its column */
+        .hero-content { text-align: center; }
+        .hero-eyebrow { justify-content: center; }
+        .hero-buttons { justify-content: center; }
+
         /* ── RESPONSIVE ── */
         @media (max-width: 900px) {
             .hero-inner { grid-template-columns: 1fr; text-align: center; }
@@ -659,7 +672,6 @@
             <div class="hero-title">
                 <span id="typewriter"></span><span class="cursor"></span>
             </div>
-            <p class="hero-desc">Data matters.</p>
             <div class="hero-buttons">
                 <a href="#projects" class="btn btn-primary">View My Work</a>
                 <a href="https://github.com/athena-336" class="btn btn-outline" target="_blank" rel="noopener">
@@ -670,24 +682,6 @@
                     <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.37 4.26 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
                     LinkedIn
                 </a>
-            </div>
-            <div class="hero-stats">
-                <div class="hero-stat">
-                    <div class="hero-stat-num">6<span>+</span></div>
-                    <div class="hero-stat-label">Years in Data</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-num">20<span>+</span></div>
-                    <div class="hero-stat-label">Projects</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-num">3</div>
-                    <div class="hero-stat-label">Internships</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-num">2<span>nd</span></div>
-                    <div class="hero-stat-label">Innoserve 2023</div>
-                </div>
             </div>
         </div>
 
@@ -715,22 +709,22 @@
             <div class="fade-in">
                 <div class="about-text">
                     <h2>Turning data<br>into decisions</h2>
-                    <p>I'm a <span class="highlight">data analytics student</span> at Columbia University with 6+ years of hands-on experience in data science, machine learning, and business analytics.</p>
-                    <p>I enjoy working across the full data pipeline, from raw data to insights that drive real decisions. Currently seeking <span class="highlight">2026 full-time opportunities</span> in Data Analytics and Data Science.</p>
+                    <p>I'm an <span class="highlight">M.S. Applied Data Analytics candidate</span> at Columbia University (Dec 2026) with 6+ years of hands-on experience in data science, machine learning, and business analytics.</p>
+                    <p>I enjoy working across the full data pipeline, from raw data to insights that drive real decisions. Currently seeking <span class="highlight">full-time opportunities</span> in Data Analytics and Data Science.</p>
 
                     <div class="about-edu-row">
                         <div class="edu-card">
                             <div class="edu-icon"><img src="columbia.jpg" alt="Columbia" onerror="this.style.display='none';this.parentNode.innerHTML='🦁'"></div>
                             <div>
                                 <div class="edu-card-title">Columbia University</div>
-                                <div class="edu-card-sub">M.S. Data Analytics · New York, NY</div>
+                                <div class="edu-card-sub">M.S. Applied Data Analytics (STEM) · Dec 2026</div>
                             </div>
                         </div>
                         <div class="edu-card">
                             <div class="edu-icon"><img src="nccu.png" alt="NCCU" onerror="this.style.display='none';this.parentNode.innerHTML='🎓'"></div>
                             <div>
                                 <div class="edu-card-title">NCCU</div>
-                                <div class="edu-card-sub">B.S. Management Information Systems</div>
+                                <div class="edu-card-sub">B.S. Management Information Systems · 2024</div>
                             </div>
                         </div>
                     </div>
@@ -758,16 +752,41 @@
                 <div class="timeline-dot"></div>
                 <div class="timeline-card">
                     <div class="timeline-logo-row">
+                        <div class="timeline-logo"><img src="citypickle.png" alt="CityPickle" onerror="this.style.display='none';this.parentNode.innerHTML='🏓'"></div>
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-title">Data Science Consultant</div>
+                                <div class="timeline-company">CityPickle · Capstone</div>
+                                <span class="timeline-type">Capstone</span>
+                            </div>
+                            <div class="timeline-meta">Sep 2026 – Dec 2026<br>New York, NY</div>
+                        </div>
+                    </div>
+                    <ul class="timeline-bullets">
+                        <li>Segmented customers with K-Means to identify a small high-value group driving an outsized share of predicted value.</li>
+                        <li>Co-developed customer lifetime value models (MBG/NBD, Gamma-Gamma) that cut prediction error 40–45% vs. a naive baseline.</li>
+                        <li>Delivered a reusable Python pipeline for customer scoring and CRM outreach.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-logo-row">
                         <div class="timeline-logo"><img src="gny.svg" alt="GNY" onerror="this.style.display='none';this.parentNode.innerHTML='🏢'"></div>
                         <div class="timeline-header">
                             <div>
-                                <div class="timeline-title">Incoming Data Scientist</div>
-                                <div class="timeline-company">Greater New York Insurance Companies</div>
+                                <div class="timeline-title">Data Science Intern</div>
+                                <div class="timeline-company">GNY Mutual Insurance Co.</div>
                                 <span class="timeline-type">Internship</span>
                             </div>
-                            <div class="timeline-meta">May 2026 – Present<br>New York, NY · On-site</div>
+                            <div class="timeline-meta">Jun 2026 – Aug 2026<br>New York, NY · On-site</div>
                         </div>
                     </div>
+                    <ul class="timeline-bullets">
+                        <li>Built a Generalized Linear Model for General Liability territory rating, with credibility-weighted normalization and validation.</li>
+                        <li>Traced data quality issues (appended premium/loss rows, one-to-many join inflation) and set validation rules to prevent distortion.</li>
+                    </ul>
                 </div>
             </div>
 
@@ -778,7 +797,7 @@
                         <div class="timeline-logo"><img src="meitu.png" alt="Meitu" onerror="this.style.display='none';this.parentNode.innerHTML='📸'"></div>
                         <div class="timeline-header">
                             <div>
-                                <div class="timeline-title">Global Data Scientist</div>
+                                <div class="timeline-title">Data Science Intern</div>
                                 <div class="timeline-company">Meitu Taiwan</div>
                                 <span class="timeline-type">Internship</span>
                             </div>
@@ -907,6 +926,44 @@
 
         <div class="projects-grid">
 
+            <!-- Movie Agent -->
+            <div class="project-card fade-in" data-category="nlp ml engineering">
+<div class="project-body">
+                    <div class="project-bg-icon">&#127916;</div>
+                <span class="project-badge badge-nlp" style="position:absolute;bottom:10px;right:12px;z-index:2;">NLP</span><span class="project-badge badge-ml" style="position:absolute;bottom:10px;right:48px;z-index:2;">ML</span>
+                <h3 class="project-title">Conversational Movie Recommendation Agent</h3>
+                    <p class="project-desc">Group project. LLM tool-calling agent with FAISS semantic search and a constraint validator. 100% constraint-valid recommendations on 30 test requests, vs. 71% for a plain LLM and 16% for collaborative filtering.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span><span class="tech-tag">LLM Agents</span><span class="tech-tag">FAISS</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Docker</span>
+                    </div>
+                </div>
+                <div class="project-footer">
+                    <a href="https://github.com/athena-336/movie-rec-agent" class="project-link" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                        View on GitHub
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hacker News -->
+            <div class="project-card fade-in" data-category="nlp ml">
+<div class="project-body">
+                    <div class="project-bg-icon">&#128240;</div>
+                <span class="project-badge badge-nlp" style="position:absolute;bottom:10px;right:12px;z-index:2;">NLP</span><span class="project-badge badge-ml" style="position:absolute;bottom:10px;right:48px;z-index:2;">ML</span>
+                <h3 class="project-title">Hacker News Virality Prediction</h3>
+                    <p class="project-desc">Group project on 14K Hacker News posts. TF-IDF and two-stage K-Means to surface topic clusters, then Random Forest regression on title text with a time-based split to prevent leakage.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span><span class="tech-tag">TF-IDF</span><span class="tech-tag">K-Means</span><span class="tech-tag">Random Forest</span><span class="tech-tag">NLP</span>
+                    </div>
+                </div>
+                <div class="project-footer">
+                    <a href="https://github.com/athena-336/HackerNews-NLP-Project" class="project-link" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                        View on GitHub
+                    </a>
+                </div>
+            </div>
+
             <!-- Financial News Sentiment Engine -->
             <div class="project-card fade-in" data-category="nlp ml">
 <div class="project-body">
@@ -951,7 +1008,7 @@
                     <div class="project-bg-icon">&#128179;</div>
                 <span class="project-badge badge-ml" style="position:absolute;bottom:10px;right:12px;z-index:2;">ML</span>
                 <h3 class="project-title">Credit Card Spending Prediction</h3>
-                    <p class="project-desc">Kaggle competition predicting monthly credit card spend. Built an ElasticNet pipeline (RMSE 248.75), benchmarked against XGBoost, Random Forest, and gradient boosting ensembles.</p>
+                    <p class="project-desc">Kaggle competition predicting monthly credit card spend. Finished within 1% of the winning RMSE (private score 249.2); a tuned ElasticNet cut holdout RMSE 19% from a linear baseline after iterating through 5 models.</p>
                     <div class="project-tech">
                         <span class="tech-tag">Python</span><span class="tech-tag">ElasticNet</span><span class="tech-tag">XGBoost</span><span class="tech-tag">scikit-learn</span><span class="tech-tag">Kaggle</span>
                     </div>
@@ -1014,10 +1071,6 @@
                     </div>
                 </div>
                 <div class="project-footer">
-                    <a href="https://github.com/athena-336/FIFA-World-Cup-2026-Boston-Fan-App" class="project-link" target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                        GitHub
-                    </a>
                     <a href="https://athena336.shinyapps.io/FIFA_WorldCup2026_Fan_APP/" class="project-link" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                         Live Demo
@@ -1054,12 +1107,6 @@
                     <div class="project-tech">
                         <span class="tech-tag">Python</span><span class="tech-tag">K-Means</span><span class="tech-tag">LTV Analysis</span><span class="tech-tag">Segmentation</span>
                     </div>
-                </div>
-                <div class="project-footer">
-                    <a href="https://github.com/athena-336/E7PLAY-Customer-Segmentation-LTV-Analysis" class="project-link" target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                        View on GitHub
-                    </a>
                 </div>
             </div>
 
@@ -1151,7 +1198,7 @@
                     </div>
                 </div>
                 <div class="project-footer">
-                    <a href="https://github.com/athena-336/Blochchain-FIFA-TransferChain" class="project-link" target="_blank" rel="noopener">
+                    <a href="https://github.com/athena-336/Blockchain-FIFA-TransferChain" class="project-link" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
                         View on GitHub
                     </a>
@@ -1237,6 +1284,7 @@
                     <span class="skill-tag">Python</span>
                     <span class="skill-tag">R</span>
                     <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">PySpark</span>
                     <span class="skill-tag">Java</span>
                     <span class="skill-tag">Solidity</span>
                 </div>
@@ -1253,6 +1301,8 @@
                     <span class="skill-tag">SVM</span>
                     <span class="skill-tag">KNN</span>
                     <span class="skill-tag">Neural Networks</span>
+                    <span class="skill-tag">PyTorch</span>
+                    <span class="skill-tag">GLM</span>
                     <span class="skill-tag">K-Means</span>
                     <span class="skill-tag">YOLO</span>
                 </div>
@@ -1264,6 +1314,9 @@
                 </div>
                 <div class="skill-tags">
                     <span class="skill-tag">BERT</span>
+                    <span class="skill-tag">LLM Agents</span>
+                    <span class="skill-tag">RAG</span>
+                    <span class="skill-tag">FAISS</span>
                     <span class="skill-tag">VADER Sentiment</span>
                     <span class="skill-tag">ARIMA</span>
                     <span class="skill-tag">CKIP Tagger</span>
@@ -1283,6 +1336,9 @@
                     <span class="skill-tag">ETL Pipelines</span>
                     <span class="skill-tag">Flask REST API</span>
                     <span class="skill-tag">UiPath RPA</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">AWS</span>
+                    <span class="skill-tag">Google Cloud</span>
                 </div>
             </div>
             <div class="skill-category fade-in">
@@ -1292,6 +1348,8 @@
                 </div>
                 <div class="skill-tags">
                     <span class="skill-tag">Tableau</span>
+                    <span class="skill-tag">A/B Testing</span>
+                    <span class="skill-tag">Excel</span>
                     <span class="skill-tag">R Shiny</span>
                     <span class="skill-tag">Leaflet Maps</span>
                     <span class="skill-tag">Matplotlib</span>
@@ -1322,11 +1380,11 @@
     <div class="section-inner contact-inner">
         <div class="section-tag">Contact</div>
         <h2 class="section-title" style="margin-top:0.5rem;">Let's Connect</h2>
-        <p class="section-desc">Actively seeking 2026 full-time roles in Data Analytics and Data Science. Open to internships, collaborations, and coffee chats.</p>
+        <p class="section-desc">Actively seeking full-time roles in Data Analytics and Data Science. Open to internships, collaborations, and coffee chats.</p>
         <div style="margin-top:1.75rem; margin-bottom:-0.25rem;">
             <div class="contact-availability">
                 <span class="status-dot"></span>
-                Available for full-time roles starting 2026
+                Available for full-time roles
             </div>
         </div>
         <div style="margin-top:1.75rem">
@@ -1428,26 +1486,13 @@
     });
 
     // Typewriter
-    const phrases = [
-        'Data Scientist',
-        'Data Analyst',
-        'ML Engineer',
-        'Product Analytics',
-        'Columbia University'
-    ];
+    const phrase = "I tell stories with data. Welcome to my storybook.";
     const tw = document.getElementById('typewriter');
-    let pi = 0, ci = 0, deleting = false;
+    let ci = 0;
 
     function type() {
-        const phrase = phrases[pi];
-        if (!deleting) {
-            tw.textContent = phrase.slice(0, ++ci);
-            if (ci === phrase.length) { deleting = true; setTimeout(type, 1800); return; }
-        } else {
-            tw.textContent = phrase.slice(0, --ci);
-            if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
-        }
-        setTimeout(type, deleting ? 55 : 90);
+        tw.textContent = phrase.slice(0, ++ci);
+        if (ci < phrase.length) setTimeout(type, 50);
     }
     type();
 </script>
